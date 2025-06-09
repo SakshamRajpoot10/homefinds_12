@@ -1,0 +1,91 @@
+.background_BuyNOw{
+    width:100%;
+    height:100%;
+   
+}
+/* .box{
+    height:100vh;
+    width:100%;
+} */
+.button_BuyNow{
+    background:rgb(223, 177, 93);
+    color:black;
+    border:none;
+    margin: 0rem 4rem  2rem 0;
+    height:50px;
+    width: 115px;
+    padding: 10px 20px;
+    margin-left:5rem;
+    outline:none;
+    border-radius:3px;
+}
+.button_BuyNow:hover{
+    box-shadow: rgba(0, 0, 0, 0.48) 5px 6px 10px 0px;
+    transition:800ms;
+}
+ .img_BuyNow{
+    width:30rem;
+    height:30rem;
+} 
+.Detail_BuyNow{
+    margin : 6rem  25rem 0 8rem; /*1rem=16px */
+    background:rgb(240, 238, 238);
+    height:400px;
+    box-shadow: rgba(0, 0, 0, 0.48) 5px 6px 10px 0px;
+    border-radius:5px;
+    width:1000px;
+    border: 2px solid #ddd;
+}
+
+.price_BuyNow{
+    background:rgb(240, 238, 238);
+    height:140px;
+    width:350px;
+    padding:20px 30px;
+    margin-left:2rem;
+}
+
+.data_BuyNow{
+    background:rgb(230, 230, 230);
+    height:100%;
+    width:100%;
+    padding:20px 30px;
+    margin:0 0 0 3rem;
+    box-shadow: rgba(0, 0, 0, 0.48) 5px 6px 10px 0px;
+    border-radius: 5px;
+}
+
+.data_BuyNow_card-text{
+    max-width: 510px; 
+    line-height: 1.5; 
+    overflow-wrap: break-word; /* Breaks long words onto the next line */
+    word-wrap: break-word; 
+}
+
+.Des_BuyNow{
+    background: rgb(230, 230, 230);
+    padding:20px 30px;
+    height:80px;
+    width:100%;
+    margin:1rem 0 2rem 3rem;
+    box-shadow: rgba(0, 0, 0, 0.48) 5px 6px 10px 0px;
+    border-radius: 5px;
+    
+}
+.image_BuyNow{
+    width:50px;
+    height:50px;
+    border-radius:100%;
+
+}
+.seller_BuyNow{
+    background:rgb(240, 238, 238);
+    height:140px;
+    width:600px;
+    padding:20px 30px 2px 20px;
+    margin-top:1rem; 
+    margin-left:3rem;
+}
+.heading_BuyNow{
+    margin-left:2rem;
+}

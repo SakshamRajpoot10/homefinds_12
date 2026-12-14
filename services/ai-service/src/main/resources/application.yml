@@ -1,0 +1,23 @@
+server:
+  port: ${PORT:8084}
+
+spring:
+  application:
+    name: ai-service
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5434/homefinds}
+    username: ${SPRING_DATASOURCE_USERNAME:homefinds}
+    password: ${SPRING_DATASOURCE_PASSWORD:homefinds_dev}
+
+homefinds:
+  jwt:
+    secret: ${JWT_SECRET:dev-only-homefinds-jwt-secret-key-minimum-32-chars-2026}
+  ai:
+    api-key: ${AI_PROVIDER_API_KEY:}
+    model: ${AI_MODEL:gemini-2.5-flash}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics

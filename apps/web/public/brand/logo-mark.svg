@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="HomeFinds Logo">
+  <rect width="64" height="64" rx="16" fill="#14362B"/>
+  <path d="M16 30.5L32 17L48 30.5V46C48 47.6569 46.6569 49 45 49H19C17.3431 49 16 47.6569 16 46V30.5Z" stroke="#F8F6F1" stroke-width="2.75" stroke-linejoin="round"/>
+  <path d="M26 49V37C26 35.3431 27.3431 34 29 34H35C36.6569 34 38 35.3431 38 37V49" stroke="#C96A2B" stroke-width="2.75" stroke-linecap="round"/>
+  <circle cx="32" cy="26" r="2.5" fill="#DDE7DB"/>
+</svg>

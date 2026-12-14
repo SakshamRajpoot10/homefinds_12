@@ -1,0 +1,45 @@
+server:
+  port: ${PORT:8080}
+
+spring:
+  application:
+    name: gateway-service
+  cloud:
+    gateway:
+      mvc:
+        routes:
+          - id: auth-service
+            uri: ${AUTH_SERVICE_URL:http://localhost:8081}
+            predicates:
+              - Path=/api/v1/auth/**,/api/v1/users/**,/oauth2/**,/login/oauth2/**
+          - id: marketplace-service
+            uri: ${MARKETPLACE_SERVICE_URL:http://localhost:8082}
+            predicates:
+              - Path=/api/v1/listings/**,/api/v1/requests/**,/api/v1/reviews/**
+          - id: messaging-service
+            uri: ${MESSAGING_SERVICE_URL:http://localhost:8083}
+            predicates:
+              - Path=/api/v1/conversations/**
+          - id: ai-service
+            uri: ${AI_SERVICE_URL:http://localhost:8084}
+            predicates:
+              - Path=/api/v1/ai/**
+          - id: admin-service
+            uri: ${ADMIN_SERVICE_URL:http://localhost:8085}
+            predicates:
+              - Path=/api/v1/admin/**,/api/v1/reports/**
+
+homefinds:
+  web-url: ${WEB_URL:http://localhost:3000}
+  services:
+    auth: ${AUTH_SERVICE_URL:http://localhost:8081}
+    marketplace: ${MARKETPLACE_SERVICE_URL:http://localhost:8082}
+    messaging: ${MESSAGING_SERVICE_URL:http://localhost:8083}
+    ai: ${AI_SERVICE_URL:http://localhost:8084}
+    admin: ${ADMIN_SERVICE_URL:http://localhost:8085}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics

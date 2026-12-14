@@ -1,0 +1,159 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg17
+    container_name: homefinds-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-homefinds}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-homefinds_dev}
+      POSTGRES_DB: ${POSTGRES_DB:-homefinds}
+    ports:
+      - "5434:5432"
+    volumes:
+      - homefinds_pgdata:/var/lib/postgresql/data
+      - ./postgres/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-homefinds} -d ${POSTGRES_DB:-homefinds}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: homefinds-redis
+    restart: unless-stopped
+    command: redis-server --appendonly yes
+    ports:
+      - "6379:6379"
+    volumes:
+      - homefinds_redisdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  auth-service:
+    build:
+      context: ../services
+      args:
+        SERVICE_NAME: auth-service
+    environment:
+      PORT: 8081
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB:-homefinds}
+      SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER:-homefinds}
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:-homefinds_dev}
+      JWT_SECRET: ${JWT_SECRET:-dev-only-homefinds-jwt-secret-key-minimum-32-chars-2026}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "8081:8081"
+
+  marketplace-service:
+    build:
+      context: ../services
+      args:
+        SERVICE_NAME: marketplace-service
+    environment:
+      PORT: 8082
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB:-homefinds}
+      SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER:-homefinds}
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:-homefinds_dev}
+      JWT_SECRET: ${JWT_SECRET:-dev-only-homefinds-jwt-secret-key-minimum-32-chars-2026}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "8082:8082"
+
+  messaging-service:
+    build:
+      context: ../services
+      args:
+        SERVICE_NAME: messaging-service
+    environment:
+      PORT: 8083
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB:-homefinds}
+      SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER:-homefinds}
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:-homefinds_dev}
+      MARKETPLACE_SERVICE_URL: http://marketplace-service:8082
+      JWT_SECRET: ${JWT_SECRET:-dev-only-homefinds-jwt-secret-key-minimum-32-chars-2026}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "8083:8083"
+
+  ai-service:
+    build:
+      context: ../services
+      args:
+        SERVICE_NAME: ai-service
+    environment:
+      PORT: 8084
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB:-homefinds}
+      SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER:-homefinds}
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:-homefinds_dev}
+      AI_PROVIDER_API_KEY: ${AI_PROVIDER_API_KEY:-}
+      JWT_SECRET: ${JWT_SECRET:-dev-only-homefinds-jwt-secret-key-minimum-32-chars-2026}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "8084:8084"
+
+  admin-service:
+    build:
+      context: ../services
+      args:
+        SERVICE_NAME: admin-service
+    environment:
+      PORT: 8085
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB:-homefinds}
+      SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER:-homefinds}
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:-homefinds_dev}
+      JWT_SECRET: ${JWT_SECRET:-dev-only-homefinds-jwt-secret-key-minimum-32-chars-2026}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "8085:8085"
+
+  gateway-service:
+    build:
+      context: ../services
+      args:
+        SERVICE_NAME: gateway-service
+    environment:
+      PORT: 8080
+      AUTH_SERVICE_URL: http://auth-service:8081
+      MARKETPLACE_SERVICE_URL: http://marketplace-service:8082
+      MESSAGING_SERVICE_URL: http://messaging-service:8083
+      AI_SERVICE_URL: http://ai-service:8084
+      ADMIN_SERVICE_URL: http://admin-service:8085
+      WEB_URL: ${WEB_URL:-http://localhost:3000}
+    depends_on:
+      - auth-service
+      - marketplace-service
+      - messaging-service
+      - ai-service
+      - admin-service
+    ports:
+      - "8080:8080"
+
+  web:
+    build:
+      context: ..
+      dockerfile: apps/web/Dockerfile
+    environment:
+      NEXT_PUBLIC_API_URL: http://localhost:8080/api/v1
+      AI_PROVIDER_API_KEY: ${AI_PROVIDER_API_KEY:-}
+    depends_on:
+      - gateway-service
+    ports:
+      - "3000:3000"
+
+volumes:
+  homefinds_pgdata:
+  homefinds_redisdata:

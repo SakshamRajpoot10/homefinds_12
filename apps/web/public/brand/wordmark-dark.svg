@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 48" fill="none" role="img" aria-label="HomeFinds Wordmark Dark">
+  <rect x="2" y="4" width="40" height="40" rx="11" fill="#3B7A62"/>
+  <path d="M12 23.5L22 15L32 23.5V34C32 35.1046 31.1046 36 30 36H14C12.8954 36 12 35.1046 12 34V23.5Z" stroke="#F8F6F1" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M18.5 36V28C18.5 26.8954 19.3954 26 20.5 26H23.5C24.6046 26 25.5 26.8954 25.5 28V36" stroke="#E07D3C" stroke-width="2.2" stroke-linecap="round"/>
+  <circle cx="22" cy="20.5" r="1.75" fill="#DDE7DB"/>
+  <text x="54" y="31" fill="#F3F1EC" font-family="Georgia, 'Times New Roman', serif" font-size="26" font-weight="600" letter-spacing="-0.02em">HomeFinds</text>
+</svg>

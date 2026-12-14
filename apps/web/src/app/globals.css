@@ -1,0 +1,58 @@
+@import "tailwindcss";
+@source "../";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --hf-primary: #14362b;
+  --hf-bg: #f8f6f1;
+  --hf-accent: #c96a2b;
+  --hf-secondary: #dde7db;
+  --hf-text: #1c2822;
+  --hf-surface: #ffffff;
+  --hf-surface-muted: #eae4d8;
+  --hf-muted: #647069;
+  --hf-border: rgba(20, 54, 43, 0.12);
+}
+
+.dark {
+  --hf-primary: #3b7a62;
+  --hf-bg: #101713;
+  --hf-accent: #e07d3c;
+  --hf-secondary: #1e2e27;
+  --hf-text: #f3f1ec;
+  --hf-surface: #1a2420;
+  --hf-surface-muted: #222e29;
+  --hf-muted: #9ca8a1;
+  --hf-border: rgba(243, 241, 236, 0.12);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--hf-bg);
+    color: var(--hf-text);
+    font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-serif), Georgia, serif;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

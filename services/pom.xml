@@ -33,6 +33,7 @@
         <module>messaging-service</module>
         <module>ai-service</module>
         <module>admin-service</module>
+        <module>cloud-app</module>
     </modules>
 
     <dependencyManagement>
@@ -68,6 +69,20 @@
             </dependency>
         </dependencies>
     </dependencyManagement>
+
+    <build>
+        <pluginManagement>
+            <plugins>
+                <plugin>
+                    <groupId>org.springframework.boot</groupId>
+                    <artifactId>spring-boot-maven-plugin</artifactId>
+                    <configuration>
+                        <classifier>exec</classifier>
+                    </configuration>
+                </plugin>
+            </plugins>
+        </pluginManagement>
+    </build>
 
     <repositories>
         <repository>

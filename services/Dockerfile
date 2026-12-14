@@ -8,6 +8,6 @@ RUN chmod +x mvnw && ./mvnw -pl ${SERVICE_NAME} -am clean package -DskipTests
 FROM eclipse-temurin:21-jre-alpine
 WORKDIR /app
 ARG SERVICE_NAME
-COPY --from=build /app/${SERVICE_NAME}/target/*.jar app.jar
+COPY --from=build /app/${SERVICE_NAME}/target/*-exec.jar app.jar
 EXPOSE 8080
 ENTRYPOINT ["java", "-jar", "app.jar"]

@@ -1,0 +1,35 @@
+server:
+  port: ${PORT:8080}
+
+spring:
+  application:
+    name: homefinds-cloud-api
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5434/homefinds}
+    username: ${SPRING_DATASOURCE_USERNAME:homefinds}
+    password: ${SPRING_DATASOURCE_PASSWORD:homefinds_dev}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.security.oauth2.client.servlet.OAuth2ClientAutoConfiguration
+
+homefinds:
+  web-url: ${WEB_URL:http://localhost:3000}
+  marketplace-url: http://127.0.0.1:${PORT:8080}
+  cookie:
+    secure: ${COOKIE_SECURE:false}
+    same-site: ${COOKIE_SAME_SITE:Lax}
+  jwt:
+    secret: ${JWT_SECRET:dev-only-homefinds-jwt-secret-key-minimum-32-chars-2026}
+  ai:
+    api-key: ${AI_PROVIDER_API_KEY:}
+    model: ${AI_MODEL:gemini-2.5-flash}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics

@@ -1,81 +1,27 @@
 services:
   - type: web
-    name: homefinds-gateway
+    name: homefinds-api
     runtime: docker
     dockerfilePath: ./services/Dockerfile
     dockerContext: ./services
-    dockerCommand: ""
     envVars:
       - key: SERVICE_NAME
-        value: gateway-service
+        value: cloud-app
       - key: PORT
         value: 8080
+      - key: SPRING_DATASOURCE_URL
+        sync: false
+      - key: SPRING_DATASOURCE_USERNAME
+        sync: false
+      - key: SPRING_DATASOURCE_PASSWORD
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: COOKIE_SAME_SITE
+        value: None
       - key: WEB_URL
         sync: false
-
-  - type: web
-    name: homefinds-auth
-    runtime: docker
-    dockerfilePath: ./services/Dockerfile
-    dockerContext: ./services
-    envVars:
-      - key: SERVICE_NAME
-        value: auth-service
-      - key: SPRING_DATASOURCE_URL
-        sync: false
-      - key: JWT_SECRET
-        sync: false
-
-  - type: web
-    name: homefinds-marketplace
-    runtime: docker
-    dockerfilePath: ./services/Dockerfile
-    dockerContext: ./services
-    envVars:
-      - key: SERVICE_NAME
-        value: marketplace-service
-      - key: SPRING_DATASOURCE_URL
-        sync: false
-      - key: JWT_SECRET
-        sync: false
-
-  - type: web
-    name: homefinds-messaging
-    runtime: docker
-    dockerfilePath: ./services/Dockerfile
-    dockerContext: ./services
-    envVars:
-      - key: SERVICE_NAME
-        value: messaging-service
-      - key: SPRING_DATASOURCE_URL
-        sync: false
-      - key: JWT_SECRET
-        sync: false
-
-  - type: web
-    name: homefinds-ai
-    runtime: docker
-    dockerfilePath: ./services/Dockerfile
-    dockerContext: ./services
-    envVars:
-      - key: SERVICE_NAME
-        value: ai-service
-      - key: SPRING_DATASOURCE_URL
-        sync: false
       - key: AI_PROVIDER_API_KEY
-        sync: false
-      - key: JWT_SECRET
-        sync: false
-
-  - type: web
-    name: homefinds-admin
-    runtime: docker
-    dockerfilePath: ./services/Dockerfile
-    dockerContext: ./services
-    envVars:
-      - key: SERVICE_NAME
-        value: admin-service
-      - key: SPRING_DATASOURCE_URL
-        sync: false
-      - key: JWT_SECRET
         sync: false

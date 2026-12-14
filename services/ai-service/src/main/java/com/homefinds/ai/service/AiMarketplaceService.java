@@ -53,7 +53,7 @@ public class AiMarketplaceService {
             ObjectMapper objectMapper,
             MeterRegistry meterRegistry,
             @Value("${homefinds.ai.api-key:}") String apiKey,
-            @Value("${homefinds.ai.model:gemini-2.5-flash}") String model
+            @Value("${homefinds.ai.model:gemini-3.5-flash-lite}") String model
     ) {
         this.jdbcTemplate = jdbcTemplate;
         this.objectMapper = objectMapper;

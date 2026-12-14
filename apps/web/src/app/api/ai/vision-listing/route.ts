@@ -39,7 +39,7 @@ export async function POST(req: Request) {
   try {
     const google = createGoogleGenerativeAI({ apiKey });
     const { object } = await generateObject({
-      model: google('gemini-2.5-flash'),
+      model: google('gemini-3.5-flash-lite'),
       schema: VisionListingSchema,
       messages: [
         {

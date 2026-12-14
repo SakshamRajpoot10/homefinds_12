@@ -14,7 +14,7 @@ homefinds:
     secret: ${JWT_SECRET:dev-only-homefinds-jwt-secret-key-minimum-32-chars-2026}
   ai:
     api-key: ${AI_PROVIDER_API_KEY:}
-    model: ${AI_MODEL:gemini-2.5-flash}
+    model: ${AI_MODEL:gemini-3.5-flash-lite}
 
 management:
   endpoints:

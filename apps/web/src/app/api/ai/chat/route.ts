@@ -30,7 +30,7 @@ export async function POST(req: Request) {
     try {
       const google = createGoogleGenerativeAI({ apiKey });
       const result = streamText({
-        model: google('gemini-2.5-flash'),
+        model: google('gemini-3.5-flash-lite'),
         system: [
           'You are HomeFinds AI Concierge for a local Buy, Rent, and Donate home recommerce marketplace.',
           'For greetings like "hi" or "hello", greet warmly and ask what home item they want to buy, rent, or donate.',

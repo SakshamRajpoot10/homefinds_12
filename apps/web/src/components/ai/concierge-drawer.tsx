@@ -10,6 +10,15 @@ import { Dialog, DialogContent, DialogTitle, DialogTrigger } from '@/components/
 
 const transport = new DefaultChatTransport({ api: '/api/ai/chat' });
 
+interface ToolListingCard {
+  id: string;
+  slug: string;
+  title: string;
+  type: string;
+  price: number | string;
+  city: string;
+}
+
 function renderFormattedText(text: string): ReactNode[] {
   const tokens = text.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\([^)]+\))/g);
   return tokens.map((part, idx) => {
@@ -30,6 +39,17 @@ function renderFormattedText(text: string): ReactNode[] {
     }
     return <span key={idx}>{part}</span>;
   });
+}
+
+function extractToolListings(parts: unknown[]): ToolListingCard[] {
+  const cards: ToolListingCard[] = [];
+  for (const raw of parts) {
+    const p = raw as { type?: string; state?: string; output?: { items?: ToolListingCard[] } };
+    if (p.type === 'tool-searchCatalog' && p.state === 'output-available' && Array.isArray(p.output?.items)) {
+      cards.push(...p.output.items.slice(0, 3));
+    }
+  }
+  return cards;
 }
 
 export function ConciergeDrawer() {
@@ -91,21 +111,48 @@ export function ConciergeDrawer() {
               .filter((p): p is { type: 'text'; text: string } => p.type === 'text')
               .map((p) => p.text)
               .join('');
+            const toolCards = m.role === 'assistant' ? extractToolListings(m.parts as unknown[]) : [];
 
             return (
               <div
                 key={m.id}
-                className={`flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}`}
+                className={`flex flex-col gap-2 ${m.role === 'user' ? 'items-end' : 'items-start'}`}
               >
-                <div
-                  className={`max-w-[85%] whitespace-pre-wrap rounded-2xl px-3.5 py-2.5 text-sm ${
-                    m.role === 'user'
-                      ? 'bg-[var(--hf-primary)] text-[#F8F6F1]'
-                      : 'bg-[var(--hf-surface)] border border-[var(--hf-border)] text-[var(--hf-text)]'
-                  }`}
-                >
-                  {m.role === 'user' ? rawText : renderFormattedText(rawText)}
-                </div>
+                {rawText && (
+                  <div
+                    className={`max-w-[85%] whitespace-pre-wrap rounded-2xl px-3.5 py-2.5 text-sm ${
+                      m.role === 'user'
+                        ? 'bg-[var(--hf-primary)] text-[#F8F6F1]'
+                        : 'bg-[var(--hf-surface)] border border-[var(--hf-border)] text-[var(--hf-text)]'
+                    }`}
+                  >
+                    {m.role === 'user' ? rawText : renderFormattedText(rawText)}
+                  </div>
+                )}
+
+                {toolCards.length > 0 && (
+                  <div className="grid w-full max-w-[90%] gap-2">
+                    {toolCards.map((item) => (
+                      <Link
+                        key={item.id}
+                        href={`/listings/${item.slug}`}
+                        className="flex items-center justify-between rounded-xl border border-[var(--hf-border)] bg-[var(--hf-surface)] px-3.5 py-2.5 text-xs hover:bg-[var(--hf-surface-muted)] transition-colors"
+                      >
+                        <div className="min-w-0 pr-3">
+                          <p className="font-semibold truncate text-[var(--hf-text)]">{item.title}</p>
+                          <p className="text-[var(--hf-muted)]">
+                            {item.type.toUpperCase()} · {item.city}
+                          </p>
+                        </div>
+                        <span className="shrink-0 font-semibold text-[var(--hf-primary)]">
+                          {item.type === 'donate'
+                            ? 'Free'
+                            : `₹${Number(item.price).toLocaleString('en-IN')}`}
+                        </span>
+                      </Link>
+                    ))}
+                  </div>
+                )}
               </div>
             );
           })}

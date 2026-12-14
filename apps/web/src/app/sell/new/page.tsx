@@ -2,9 +2,9 @@
 
 import { LISTING_CATEGORIES } from '@homefinds/shared';
 import { useMutation } from '@tanstack/react-query';
-import { Sparkles } from 'lucide-react';
+import { Camera, Sparkles } from 'lucide-react';
 import { useRouter } from 'next/navigation';
-import { useState, type FormEvent } from 'react';
+import { useState, type ChangeEvent, type FormEvent } from 'react';
 import { toast } from 'sonner';
 import { apiFetch } from '@/lib/api';
 import { useSession } from '@/lib/auth-client';
@@ -25,6 +25,51 @@ export default function CreateListingPage() {
   const [imageUrlsText, setImageUrlsText] = useState('');
   const [videoUrl, setVideoUrl] = useState('');
   const [aiNotes, setAiNotes] = useState('');
+  const [visionLoading, setVisionLoading] = useState(false);
+
+  const handleVisionUpload = async (e: ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setVisionLoading(true);
+    try {
+      const dataUrl = await new Promise<string>((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(String(reader.result));
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+      const res = await fetch('/api/ai/vision-listing', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ imageDataUrl: dataUrl, notes: aiNotes || undefined }),
+      });
+      const payload = (await res.json()) as {
+        suggestedTitle?: string;
+        suggestedDescription?: string;
+        suggestedCategory?: string;
+        suggestedCondition?: string;
+        estimatedPriceInr?: number;
+        disclaimer?: string;
+        message?: string;
+      };
+      if (!res.ok) {
+        toast.error(payload.message || 'Vision analysis failed');
+        return;
+      }
+      if (payload.suggestedTitle) setTitle(payload.suggestedTitle);
+      if (payload.suggestedDescription) setDescription(payload.suggestedDescription);
+      if (payload.suggestedCategory) setCategory(payload.suggestedCategory);
+      if (payload.suggestedCondition) setCondition(payload.suggestedCondition);
+      if (typeof payload.estimatedPriceInr === 'number' && type !== 'donate') {
+        setPrice(String(payload.estimatedPriceInr));
+      }
+      toast.info(payload.disclaimer || 'AI Vision draft applied');
+    } catch {
+      toast.error('Could not analyze photo');
+    } finally {
+      setVisionLoading(false);
+    }
+  };
 
   const aiMutation = useMutation({
     mutationFn: () =>
@@ -130,6 +175,17 @@ export default function CreateListingPage() {
           >
             {aiMutation.isPending ? 'Drafting...' : 'Draft title & copy'}
           </button>
+          <label className="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-[var(--hf-border)] bg-[var(--hf-surface)] px-4 py-2 text-xs font-semibold hover:bg-[var(--hf-surface-muted)]">
+            <Camera className="h-3.5 w-3.5 text-[var(--hf-accent)]" />
+            <span>{visionLoading ? 'Analyzing photo...' : 'Analyze photo'}</span>
+            <input
+              type="file"
+              accept="image/*"
+              className="sr-only"
+              disabled={visionLoading}
+              onChange={handleVisionUpload}
+            />
+          </label>
         </div>
       </div>
 

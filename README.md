@@ -92,14 +92,14 @@ Discover, buy, rent, and donate pre-loved furniture, lighting, and home essentia
 | **Buy / Rent / Donate Listings** | Full CRUD, slug routing, 10 categories, condition grades, defect disclosure | Structured marketplace flows | Implemented and Verified |
 | **Search & Filters** | Keyword, type, category, PIN code, price range, and pagination | Fast item discovery | Implemented and Verified |
 | **AI Semantic Search** | Hybrid cosine + keyword ranking via `/api/v1/ai/search` | Natural-language product discovery | Implemented and Verified |
-| **AI Concierge Chatbot** | Floating `ConciergeDrawer` using Vercel AI SDK + LangGraph RAG | Conversational search & safety guidance | Implemented and Verified |
-| **AI Smart Listing Assistant** | Generates title, description & category from seller notes with guardrails | Faster, consistent listing creation | Implemented and Verified |
+| **AI Concierge Chatbot** | Floating `ConciergeDrawer` using Gemini 2.5 Flash tool-calling, Generative UI cards & LangGraph RAG fallback | Conversational search, interactive cards & safety guidance | Implemented and Verified |
+| **AI Smart Listing & Vision** | Generates title, description, category, condition & price from notes or uploaded photos (`/api/ai/vision-listing`) | Instant photo-to-listing drafting | Implemented and Verified |
 | **Wishlist & Favorites** | Persisted database wishlist (`POST /api/v1/listings/{id}/wishlist`) + `/dashboard/wishlist` | Save items across sessions | Implemented and Verified |
 | **Requests / Offers Lifecycle** | `PENDING` → `ACCEPTED` (`RESERVED`) → `COMPLETED` (`SOLD`) / `REJECTED` / `WITHDRAWN` | Transparent order tracking | Implemented and Verified |
 | **Real-Time Messaging** | Listing-linked conversations (`messaging-service`) with REST + STOMP WebSocket | Direct buyer–seller coordination | Implemented and Verified |
 | **Reporting & Admin Console** | Report modal on listings + `/admin` moderation queue & user suspension | Community trust & safety | Implemented and Verified |
 | **Redis Caching** | `redis:7-alpine` configured in `infra/docker-compose.yml` | Production caching & rate-limiting | Partially Implemented |
-| **External LLM / Cloud Storage** | Optional Gemini (`AI_PROVIDER_API_KEY`) & S3/cloud object storage | Enhanced LLM copy & uploads | Implemented, Configuration Required |
+| **External LLM / Cloud Storage** | Gemini 2.5 Flash (`AI_PROVIDER_API_KEY`) live on Render & Vercel; optional S3/cloud object storage | Live LLM reasoning, Vision & streaming | Implemented and Configured |
 
 ---
 

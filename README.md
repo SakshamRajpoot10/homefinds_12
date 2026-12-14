@@ -17,7 +17,7 @@ Discover, buy, rent, and donate pre-loved furniture, lighting, and home essentia
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-v4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
 [![Docker](https://img.shields.io/badge/Docker-Ready-2496ED?style=flat-square&logo=docker&logoColor=white)](https://www.docker.com/)
 
-[Architecture](docs/ARCHITECTURE.md) · [API Reference](docs/API.md) · [Deployment Guide](docs/DEPLOYMENT.md) · [Demo Video](docs/assets/demos/homefinds-walkthrough.mp4)
+[Live Website](https://homefinds-12.vercel.app) · [Live API](https://homefinds-api.onrender.com/api/v1/health) · [Architecture](docs/ARCHITECTURE.md) · [API Reference](docs/API.md) · [Deployment Guide](docs/DEPLOYMENT.md) · [Demo Video](docs/assets/demos/homefinds-walkthrough.mp4)
 
 </div>
 

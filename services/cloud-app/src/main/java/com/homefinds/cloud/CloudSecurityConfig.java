@@ -57,6 +57,8 @@ public class CloudSecurityConfig {
                 .sessionManagement(sm -> sm.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(
+                                "/",
+                                "/health",
                                 "/actuator/**",
                                 "/api/v1/health",
                                 "/api/v1/auth/register",
@@ -78,7 +80,7 @@ public class CloudSecurityConfig {
 
     @RestController
     public static class CloudHealthController {
-        @GetMapping("/api/v1/health")
+        @GetMapping({"/", "/health", "/api/v1/health"})
         public Map<String, Object> health() {
             return Map.of(
                     "status", "ok",
